@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Dayanita hermosha ❤️ — 1 año y 6 meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="style">
+<style>
+/* ── Reset y variables ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink: #f7b6c9;
+  --pink-deep: #e996b2;
+  --rose: #d291bc;
+  --cream: #fffaf5;
+  --cream-deep: #fff4e8;
+  --white: #ffffff;
+  --gold: #d4af37;
+  --gold-light: #f5df9d;
+  --text: #6a4a6d;
+  --text-light: #9a7a9d;
+  --shadow: rgba(212, 175, 55, 0.18);
+  --radius: 24px;
+  --transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lora', serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .display {
+  font-family: 'Playfair Display', serif;
+  color: var(--text);
+}
+
+p { font-family: 'Lora', serif; }
+
+.btn {
+  font-family: 'Quicksand', sans-serif;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-deep), var(--rose));
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(233, 150, 178, 0.35);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(233, 150, 178, 0.5); }
+.btn-primary:active { transform: translateY(0); }
+
+/* ── Utilidades ───────────────────────────────────────────────── */
+.hidden { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: var(--transition); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+.section {
+  padding: 70px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+.section h2 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  text-align: center;
+  margin-bottom: 10px;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+.section p.subtitle {
+  text-align: center;
+  color: var(--text-light);
+  margin-bottom: 50px;
+  font-size: 1.1rem;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* ── Música ───────────────────────────────────────────────────── */
+.music-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--pink);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  z-index: 1000;
+  transition: var(--transition);
+  color: var(--pink-deep);
+}
+.music-toggle:hover { transform: rotate(15deg) scale(1.05); background: var(--pink); color: #fff; border-color: var(--pink-deep); }
+.music-toggle.playing { animation: spin 12s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ── Portada (cover) ──────────────────────────────────────────── */
+#cover {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #fff7f0 0%, #ffeef2 45%, #fff7f0 100%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+  overflow: hidden;
+}
+#cover.cover--hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.cover-glow {
+  position: absolute; top: 50%; left: 50%; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 60%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  animation: pulse 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes pulse { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; } 50% { transform: translate(-50%,-50%) scale(1.15); opacity: 0.9; } }
+
+.cover-content { position: relative; z-index: 5; max-width: 700px; padding: 0 20px; }
+.cover-tag {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--rose);
+  margin-bottom: 30px;
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 1.2s ease forwards;
+}
+.cover-title {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  color: var(--text);
+  margin-bottom: 24px;
+  line-height: 1.4;
+  opacity: 0; transform: translateY(20px);
+}
+.cover-title b { color: var(--pink-deep); font-weight: 700; }
+.cover-title em { font-style: italic; color: var(--rose); }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+.cover-btn-wrap { margin-top: 40px; opacity: 0; transform: translateY(20px); animation: fadeUp 1.2s ease forwards 0.5s; }
+.cover-hearts { position: absolute; bottom: 30px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; font-size: 1.8rem; color: var(--pink); opacity: 0; animation: fadeUp 1.2s ease forwards 0.8s; }
+
+/* ── Header principal ─────────────────────────────────────────── */
+header {
+  position: relative;
+  text-align: center;
+  padding: 100px 20px 60px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+header h1 {
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+header .date {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--rose);
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-size: 0.95rem;
+}
+header .sparkle-line { margin: 24px 0; font-size: 1.4rem; color: var(--gold); }
+
+/* ── Carta ────────────────────────────────────────────────────── */
+.letter-card {
+  background: var(--white);
+  border-radius: 40px;
+  padding: 50px 30px;
+  box-shadow: 0 20px 60px rgba(212,175,55,0.10);
+  border: 1px solid rgba(212,175,55,0.12);
+  position: relative;
+  overflow: hidden;
+}
+.letter-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px;
+  background: linear-gradient(90deg, var(--pink), var(--gold), var(--pink));
+}
+.letter-sign {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  text-align: right;
+  margin-top: 34px;
+  color: var(--rose);
+  font-weight: 600;
+}
+.dropcap::first-letter {
+  float: left; font-family: 'Playfair Display', serif;
+  font-size: 3.2rem; line-height: 1; color: var(--pink-deep);
+  padding: 4px 12px 0 0; margin-right: 8px; font-weight: 700;
+}
+
+/* ── 18 razones ───────────────────────────────────────────────── */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+.reason-card {
+  perspective: 1000px;
+  cursor: pointer;
+  height: 340px;
+}
+.reason-card.flipped .card-inner { transform: rotateY(180deg); }
+.card-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  border-radius: 30px;
+}
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: 30px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+  box-shadow: 0 10px 30px rgba(212,175,55,0.10);
+  border: 1px solid rgba(212,175,55,0.08);
+  background: var(--white);
+}
+.card-face.front { color: var(--text-light); }
+.card-face.front .heart { font-size: 2.2rem; margin-bottom: 12px; animation: beat 2s ease-in-out infinite; }
+.card-face.front .num { font-family:'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); font-weight: 700; }
+.card-face.back {
+  transform: rotateY(180deg);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+/* ── Rincón de amor ───────────────────────────────────────────── */
+.love-corner { text-align: center; }
+.corner-scene {
+  position: relative; max-width: 700px; margin: 0 auto 40px;
+  min-height: 360px; display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 30px;
+}
+.corner-scene svg { max-width: 150px; height: auto; filter: drop-shadow(0 6px 12px rgba(212,175,55,0.18)); }
+.corner-scene .kitten { max-width: 170px; animation: float 4s ease-in-out infinite; }
+.corner-scene .peony { max-width: 130px; animation: float 5s ease-in-out infinite 1s; }
+.corner-scene .heart-svg { max-width: 70px; animation: float 3s ease-in-out infinite 2s; fill: var(--pink-deep); }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+.corner-messages {
+  max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px;
+}
+.corner-message {
+  background: var(--white); border-radius: 30px; padding: 26px 22px;
+  box-shadow: 0 12px 36px rgba(212,175,55,0.08);
+  border-left: 6px solid var(--pink);
+  position: relative; overflow: hidden;
+}
+.corner-message::before {
+  content: "❤"; position: absolute; top: 16px; right: 20px; font-size: 1.6rem; color: var(--pink-deep); opacity: 0.7;
+}
+.corner-message p { font-style: italic; color: var(--text); }
+
+/* ── Temporizador ── */
+.timer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 34px;
+}
+.timer-unit {
+  text-align: center;
+  background: var(--white);
+  padding: 18px 10px 14px;
+  border-radius: 22px;
+  min-width: 78px;
+  box-shadow: 0 10px 30px rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.09);
+  transition: var(--transition);
+}
+.timer-unit:hover { transform: translateY(-4px); box-shadow: 0 14px 38px rgba(212,175,55,0.14); }
+.timer-unit span {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: var(--pink-deep);
+  font-weight: 700;
+  line-height: 1;
+}
+.timer-unit p {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-top: 7px;
+}
+
+/* ── Sobres ───────────────────────────────────────────────────── */
+.envelopes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 26px; max-width: 900px; margin: 0 auto;
+}
+.envelope {
+  position: relative; width: 100%; aspect-ratio: 1 / 0.78;
+  background: #ffe6ec; border-radius: 16px;
+  cursor: pointer; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(233,150,178,0.18);
+  transition: var(--transition);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px;
+}
+.envelope:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(233,150,178,0.3); }
+.envelope.flap-open .flap { transform: rotateX(-140deg); }
+.flap {
+  position: absolute; top: 0; left: 0; right: 0; height: 55%;
+  background: linear-gradient(135deg, var(--pink-deep), var(--rose));
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  transform-origin: bottom center;
+  transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  z-index: 2; box-shadow: 0 8px 20px rgba(212,175,55,0.2);
+}
+.envelope::after {
+  content: ""; position: absolute; inset: 0; border-radius: 16px;
+  border: 2px dashed rgba(212,175,55,0.25); pointer-events: none;
+}
+.envelope-title {
+  position: relative; z-index: 3; text-align: center; font-family: 'Quicksand', sans-serif;
+  font-weight: 600; color: var(--text); font-size: 0.92rem; letter-spacing: 0.4px;
+  padding-top: 10px;
+}
+
+/* Modal de mensajes */
+.modal {
+  position: fixed; inset: 0; background: rgba(20,15,20,0.45);
+  display: none; align-items: center; justify-content: center;
+  z-index: 3000; padding: 24px; opacity: 0; transition: opacity 0.4s ease;
+}
+.modal.open { display: flex; opacity: 1; }
+.modal-content {
+  background: var(--white); border-radius: 34px; padding: 40px 28px;
+  max-width: 640px; width: 100%; max-height: 85vh; overflow-y: auto;
+  position: relative; box-shadow: 0 25px 80px rgba(0,0,0,0.18);
+  border: 1px solid rgba(212,175,55,0.15);
+  transform: scale(0.92); transition: transform 0.4s ease;
+}
+.modal.open .modal-content { transform: scale(1); }
+.modal-close {
+  position: absolute; top: 18px; right: 20px; width: 44px; height: 44px;
+  border-radius: 50%; background: var(--pink-deep); color: #fff; border: none;
+  font-size: 1.5rem; cursor: pointer; display: grid; place-items: center;
+  transition: var(--transition);
+}
+.modal-close:hover { background: var(--rose); transform: scale(1.08); }
+.modal h3 {
+  font-family: 'Playfair Display', serif; font-style: italic; text-align: center;
+  color: var(--pink-deep); font-size: 1.5rem; margin-bottom: 24px;
+}
+.modal p { text-align: left; color: var(--text); font-size: 1.05rem; }
+
+/* ── Promesa ──────────────────────────────────────────────────── */
+.promise {
+  text-align: center; padding: 80px 20px; max-width: 700px; margin: 0 auto;
+}
+.big-heart {
+  font-size: 4.5rem; color: var(--pink-deep);
+  animation: pulse-heart 3s ease-in-out infinite;
+  margin-bottom: 26px; display: inline-block;
+}
+@keyframes pulse-heart { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+.promise-text {
+  font-size: 1.15rem; color: var(--text); line-height: 1.9;
+  font-style: italic; max-width: 620px; margin: 0 auto;
+}
+.promise-text b { color: var(--rose); }
+
+/* ── Cierre ───────────────────────────────────────────────────── */
+.closing {
+  text-align: center; padding: 100px 20px 140px; position: relative;
+}
+.closing-scene {
+  position: relative; max-width: 700px; margin: 0 auto 40px;
+  min-height: 340px; display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 30px;
+}
+.closing-scene .kitten { max-width: 170px; animation: float 4s ease-in-out infinite; transform: scaleX(-1); }
+.closing-scene .letter { max-width: 120px; animation: float 5s ease-in-out infinite 1.2s; }
+.closing-scene .peony { max-width: 130px; animation: float 5s ease-in-out infinite 2.2s; }
+.closing-scene .heart-svg { max-width: 60px; fill: var(--pink-deep); animation: float 3s ease-in-out infinite 0.8s; }
+
+.final-message {
+  background: linear-gradient(135deg, var(--white), var(--cream-deep));
+  border-radius: 38px; padding: 52px 30px; max-width: 720px; margin: 0 auto 24px;
+  box-shadow: 0 24px 70px rgba(212,175,55,0.14);
+  border: 1px solid rgba(212,175,55,0.12);
+  position: relative;
+}
+.final-message::before {
+  content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 12px; background: var(--gold-light); border-radius: 6px; filter: blur(4px);
+}
+.final-message h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); margin-bottom: 20px; font-style: italic; }
+.final-message p { margin-bottom: 14px; font-size: 1.08rem; line-height: 1.85; color: var(--text); }
+.signature {
+  font-family: 'Playfair Display', serif; font-style: italic; text-align: right;
+  color: var(--pink-deep); font-weight: 700; margin-top: 30px;
+}
+
+footer { text-align: center; padding: 40px 20px; color: var(--text-light); font-family: 'Quicksand', sans-serif; font-size: 0.9rem; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .section { padding: 50px 16px; }
+  .letter-card { padding: 36px 20px; }
+  .reason-card { height: 300px; }
+  .card-face { padding: 18px; }
+  .modal-content { padding: 30px 20px; }
+  .big-heart { font-size: 3.4rem; }
+  .cover-glow { width: 340px; height: 340px; }
+}
+
+/* ── Partículas (flores flotantes y destellos) ────────────────── */
+#canvas-particles {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.85;
+}
+</style>
+</head>
+<body>
+
+<!-- Música de fondo -->
+<audio id="bg-music" loop>
+  <!-- Reemplaza "musica-romantica.mp3" por tu archivo real de música -->
+  <source src="musica-romantica.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<button class="music-toggle" id="music-toggle" aria-label="Música romántica">♪</button>
+
+<!-- ── PORTADA SORPRESA ── -->
+<div id="cover">
+  <div class="cover-glow"></div>
+  <canvas id="canvas-particles"></canvas>
+
+  <div class="cover-content">
+    <div class="cover-tag">Para la niña más hermosa de mi mundo…</div>
+    <div class="cover-title">
+      Felices <b>1 año y 6 meses</b>, mi <em>Dayanita hermosha, preciosha y perfecta.</em> ❤️
+    </div>
+    <div class="cover-btn-wrap">
+      <button class="btn btn-primary" id="reveal-btn">
+        Tengo una sorpresita para ti, mi amor ✨
+      </button>
+    </div>
+    <div class="cover-hearts">❤ ✦ ❤</div>
+  </div>
+</div>
+
+<!-- ── CONTENIDO PRINCIPAL ── -->
+<main id="main" class="hidden">
+
+<header class="reveal">
+  <h1>Un regalo hecho con todo mi amor,<br>para ti, mi Dayanita. ❤️</h1>
+  <div class="date">31 de diciembre de 2026 · 18 mesheshitos juntos</div>
+  <div class="sparkle-line">✦ ✧ ✦ ✧ ✦</div>
+</header>
+
+<!-- Temporizador -->
+<section class="section reveal" id="contador">
+  <div class="container">
+    <h2>Cada segundo a tu lado es un regalo</h2>
+    <p class="subtitle">Llevamos <strong id="tiempo-total">...</strong> juntos</p>
+
+    <div class="timer">
+      <div class="timer-unit">
+        <span id="years">0</span><p>Años</p>
+      </div>
+      <div class="timer-unit">
+        <span id="months">0</span><p>Meses</p>
+      </div>
+      <div class="timer-unit">
+        <span id="days">0</span><p>Días</p>
+      </div>
+      <div class="timer-unit">
+        <span id="hours">0</span><p>Horas</p>
+      </div>
+      <div class="timer-unit">
+        <span id="minutes">0</span><p>Minutos</p>
+      </div>
+      <div class="timer-unit">
+        <span id="seconds">0</span><p>Segundos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. Carta -->
+<section class="section reveal" id="carta">
+  <div class="container">
+    <h2>Una carta especial para mi Dayana</h2>
+    <p class="subtitle">Escrita por Francisco, con el corazón en las manos.</p>
+
+    <div class="letter-card">
+      <p class="dropcap">Mi Dayanita hermosha, preciosha y perfecta,</p>
+      <p>Hoy celebramos <b>1 año y 6 meses juntos</b>, 18 mesheshitos de risas, abrazos, aprendizaje y muchísimo amor. Quiero que sepas que cada día a tu lado ha sido un regalo que atesoro con todo mi corazón.</p>
+      <p>No cambiaría por nada la oportunidad de haberte encontrado. Llegaste a mi vida y lo llenaste de color, de ternura y de sentido. Aunque no todos los días han sido fáciles —hemos tenido discusiones, obstáculos y días complicados—, mi amor por ti sigue siendo inmenso, más fuerte que cualquier desafío.</p>
+      <p>Eres mi novia, mi mejor amiga, mi compañera de aventuras, mi personita de confianza y una de las razones más bonitas por las que sonrío cada día. Gracias por permitirme compartir tantos <b>mesheshitos a tu ladito</b>, gracias por tu paciencia, por tu cariño y por ser esa luz que ilumina mi camino.</p>
+      <p>Si tuviera que volver a comenzar nuestra historia, te volvería a elegir a ti, una y mil veces. No necesito que todos los días sean perfectos, solamente quiero seguir construyendo días contigo, a tu lado, cuidándote y amándote.</p>
+      <p><b>Mi lugar favorito siempre será donde estés tú.</b></p>
+      <p class="letter-sign">Con todo mi amor,<br>Francisco ❤️</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 18 razones -->
+<section class="section reveal" id="razones">
+  <div class="container">
+    <h2>18 meses · 18 razones para amarte</h2>
+    <p class="subtitle">Toca cada tarjeta y descubre por qué eres mi personita especial.</p>
+
+    <div class="reasons-grid">
+      <!-- 1 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">01</div>
+          </div>
+          <div class="card-face back">
+            Porque tienes una manera única de hacerme feliz.
+          </div>
+        </div>
+      </div>
+      <!-- 2 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">02</div>
+          </div>
+          <div class="card-face back">
+            Porque tu sonrisa puede mejorar cualquier día.
+          </div>
+        </div>
+      </div>
+      <!-- 3 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">03</div>
+          </div>
+          <div class="card-face back">
+            Porque eres mi princeshita hermosha.
+          </div>
+        </div>
+      </div>
+      <!-- 4 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">04</div>
+          </div>
+          <div class="card-face back">
+            Porque me encanta tu manera de ser.
+          </div>
+        </div>
+      </div>
+      <!-- 5 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">05</div>
+          </div>
+          <div class="card-face back">
+            Porque eres una niña increíble.
+          </div>
+        </div>
+      </div>
+      <!-- 6 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">06</div>
+          </div>
+          <div class="card-face back">
+            Porque me haces sentir afortunado.
+          </div>
+        </div>
+      </div>
+      <!-- 7 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">07</div>
+          </div>
+          <div class="card-face back">
+            Porque admiro lo dedicada que eres.
+          </div>
+        </div>
+      </div>
+      <!-- 8 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">08</div>
+          </div>
+          <div class="card-face back">
+            Porque eres mi taekwondoísta favorita.
+          </div>
+        </div>
+      </div>
+      <!-- 9 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">09</div>
+          </div>
+          <div class="card-face back">
+            Porque me encanta compartir mis días contigo.
+          </div>
+        </div>
+      </div>
+      <!-- 10 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">10</div>
+          </div>
+          <div class="card-face back">
+            Porque incluso en los días difíciles quiero seguir a tu lado.
+          </div>
+        </div>
+      </div>
+      <!-- 11 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">11</div>
+          </div>
+          <div class="card-face back">
+            Porque contigo aprendí que el amor también es paciencia.
+          </div>
+        </div>
+      </div>
+      <!-- 12 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">12</div>
+          </div>
+          <div class="card-face back">
+            Porque eres mi personita especial.
+          </div>
+        </div>
+      </div>
+      <!-- 13 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">13</div>
+          </div>
+          <div class="card-face back">
+            Porque me encanta consentirte.
+          </div>
+        </div>
+      </div>
+      <!-- 14 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">14</div>
+          </div>
+          <div class="card-face back">
+            Porque quiero verte cumplir todos tus sueños.
+          </div>
+        </div>
+      </div>
+      <!-- 15 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">15</div>
+          </div>
+          <div class="card-face back">
+            Porque quiero seguir creando recuerdos contigo.
+          </div>
+        </div>
+      </div>
+      <!-- 16 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">16</div>
+          </div>
+          <div class="card-face back">
+            Porque eres hermosa por dentro y por fuera.
+          </div>
+        </div>
+      </div>
+      <!-- 17 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">17</div>
+          </div>
+          <div class="card-face back">
+            Porque entre tantas personas, mi corazón te eligió a ti.
+          </div>
+        </div>
+      </div>
+      <!-- 18 -->
+      <div class="reason-card" onclick="this.classList.toggle('flipped')">
+        <div class="card-inner">
+          <div class="card-face front">
+            <div class="heart">❤</div>
+            <div class="num">18</div>
+          </div>
+          <div class="card-face back">
+            Porque simplemente eres tú, mi Dayanita.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Rincón de amor -->
+<section class="section reveal" id="rincon">
+  <div class="container">
+    <h2>Nuestro pequeño rincón de amor</h2>
+    <p class="subtitle">Gatitos naranjitas, peonías y corazones, solo para ti.</p>
+
+    <div class="corner-scene">
+      <svg class="kitten" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Gatito naranja">
+        <ellipse cx="100" cy="130" rx="42" ry="34" fill="#f4a261"/>
+        <circle cx="100" cy="85" r="30" fill="#f4a261"/>
+        <circle cx="82" cy="76" r="6" fill="#e76f51"/>
+        <circle cx="118" cy="76" r="6" fill="#e76f51"/>
+        <ellipse cx="86" cy="88" rx="2.5" ry="4" fill="#333"/>
+        <ellipse cx="114" cy="88" rx="2.5" ry="4" fill="#333"/>
+        <path d="M 96 96 Q 100 102 104 96" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="86" cy="104" rx="5" ry="7" fill="#e76f51"/>
+        <ellipse cx="114" cy="104" rx="5" ry="7" fill="#e76f51"/>
+        <circle cx="100" cy="122" r="6" fill="#e76f51"/>
+      </svg>
+
+      <svg class="peony" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Peonía">
+        <circle cx="100" cy="100" r="42" fill="none" stroke="#f7b6c9" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 70 100 Q 50 70 60 50" fill="none" stroke="#e996b2" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 130 100 Q 150 70 140 50" fill="none" stroke="#e996b2" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 70 140 Q 50 170 60 190" fill="none" stroke="#f7b6c9" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 130 140 Q 150 170 140 190" fill="none" stroke="#f7b6c9" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="14" fill="#d4af37"/>
+        <circle cx="100" cy="100" r="7" fill="#f5df9d"/>
+      </svg>
+
+      <svg class="heart-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </div>
+
+    <div class="corner-messages reveal">
+      <div class="corner-message">
+        <p>"Si pudiera enviarte un abrazo a través de la pantalla, te mandaría millones hasta que nunca más te sintieras solita."</p>
+      </div>
+      <div class="corner-message">
+        <p>"Mi niña, quiero seguir siendo esa personita que te recuerde lo maravillosa que eres."</p>
+      </div>
+      <div class="corner-message">
+        <p>"Quiero acompañarte en tus logros, apoyarte en tus sueños, cuidarte en tus días difíciles y celebrar cada pequeña felicidad contigo."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Sobres sorpresa -->
+<section class="section reveal" id="sobres">
+  <div class="container">
+    <h2>Mensajitos sorpresa</h2>
+    <p class="subtitle">Abre cada sobre cuando lo necesites, mi amor.</p>
+
+    <div class="envelopes">
+      <div class="envelope" onclick="openModal(this, 'm1')">
+        <div class="flap"></div>
+        <div class="envelope-title">Para cuando me extrañes</div>
+      </div>
+      <div class="envelope" onclick="openModal(this, 'm2')">
+        <div class="flap"></div>
+        <div class="envelope-title">Para cuando tengas un día difícil</div>
+      </div>
+      <div class="envelope" onclick="openModal(this, 'm3')">
+        <div class="flap"></div>
+        <div class="envelope-title">Para cuando dudes de cuánto te amo</div>
+      </div>
+      <div class="envelope" onclick="openModal(this, 'm4')">
+        <div class="flap"></div>
+        <div class="envelope-title">Para cuando necesites una sonrisa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="m1" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('m1')">✕</button>
+    <h3>Para cuando me extrañes ❤</h3>
+    <p>Mi Dayanita, si lees esto es porque me extrañas, y quiero que sepas que yo también te extraño muchísimo, incluso cuando estamos juntos. No hay distancia que apague lo que siento por ti. Llévasme en tu corazón como yo te llevo en el mío, en cada latido, en cada pensamiento, en cada suspiro. Cierra los ojos, respira profundo y siente mi abrazo rodeándote, porque aunque no esté físicamente cerca, mi amor está siempre contigo, susurrándote al oído cuánto eres amada. Te amo, mi princeshita. ❤️</p>
+  </div>
+</div>
+
+<div id="m2" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('m2')">✕</button>
+    <h3>Para cuando tengas un día difícil ❤</h3>
+    <p>Hermosa mía, sé que hoy ha sido un día complicado y que quizá te sientas cansada o triste. Pero quiero que recuerdes algo muy importante: eres más fuerte de lo que crees, más valiente de lo que pareces y más capaz de lo que imaginas. Yo estoy aquí para ti, siempre. Si necesitas llorar, llora; si necesitas hablar, escucho; si necesitas silencio, estoy callado a tu lado. No tienes que enfrentar nada sola. Te quiero muchísimo y juntos podemos con todo. Un abrazo enorme y todo mi cariño. ❤️</p>
+  </div>
+</div>
+
+<div id="m3" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('m3')">✕</button>
+    <h3>Para cuando dudes de cuánto te amo ❤</h3>
+    <p>Niña mía, si alguna vez dudas de cuánto te amo, vuelve a leer esta carta tantas veces como necesites. Mi amor por ti no se mide en palabras, se siente en cada mirada, en cada caricia, en cada momento que compartimos. Eres el latido más bonito de mi corazón, la razón de mis sonrisas y la persona que ilumina mi vida. No hay nadie como tú, no hay amor como el nuestro. Te amo con todo lo que soy, con todas mis fuerzas y con todo mi corazón, hoy y siempre. ❤️</p>
+  </div>
+</div>
+
+<div id="m4" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('m4')">✕</button>
+    <h3>Para cuando necesites una sonrisa ❤</h3>
+    <p>Aquí tienes una sonrisita hecha solo para ti, mi Dayanita preciosha. Recuerda que eres increíble, que tienes una luz especial que encanta a todos los que te conocen, y que mereces toda la felicidad del mundo. Piensa en algo lindo, en nuestros momentos juntos, en esos mesheshitos llenos de amor, y deja que esa sonrisa ilumine tu día. Tú puedes con todo, y yo siempre estaré aquí para celebrarlo contigo. Sonríe, mi amor, que el mundo es más hermoso con tu sonrisa. ❤️</p>
+  </div>
+</div>
+
+<div id="m5" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('m5')">✕</button>
+    <h3>Para cuando quieras recordar lo especial que eres ❤</h3>
+    <p>Quiero que leas esto y lo grabes en tu corazón: eres especial, única, hermosa por dentro y por fuera, y eres mi personita favorita en todo el mundo. Entre tantas personas, mi corazón te eligió a ti, y te volvería a elegir una y mil veces. Eres mi novia, mi mejor amiga, mi compañera, mi alegría y mi hogar. No hay palabras suficientes para decir cuánto significas para mí, pero quiero que sepas que eres, y serás siempre, la mujer más importante de mi vida. Te amo muchísimo, mi Dayanita hermosha. ❤️</p>
+  </div>
+</section>
+
+<!-- 5. Promesa -->
+<section class="section reveal" id="promesa">
+  <div class="container">
+    <div class="promise">
+      <div class="big-heart">❤</div>
+      <h2>Una promesa para nosotros</h2>
+      <p class="promise-text">
+        No puedo prometerte que todos nuestros días serán fáciles, ni que nunca tendremos diferencias. Pero sí quiero prometerte que mientras los dos queramos seguir construyendo esta historia, voy a poner mi corazón, mis ganas y mi amor para cuidarla. Quiero seguir conociéndote, aprendiendo de ti, celebrando tus victorias y acompañándote en tus momentos difíciles. Quiero que nuestros próximos <b>mesheshitos</b> estén llenos de nuevas experiencias, risas y muchísimo amor.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Cierre -->
+<section class="section reveal" id="cierre">
+  <div class="container">
+    <div class="closing-scene">
+      <svg class="kitten" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Gatito naranja con carta">
+        <ellipse cx="100" cy="130" rx="42" ry="34" fill="#f4a261"/>
+        <circle cx="100" cy="85" r="30" fill="#f4a261"/>
+        <circle cx="82" cy="76" r="6" fill="#e76f51"/>
+        <circle cx="118" cy="76" r="6" fill="#e76f51"/>
+        <ellipse cx="86" cy="88" rx="2.5" ry="4" fill="#333"/>
+        <ellipse cx="114" cy="88" rx="2.5" ry="4" fill="#333"/>
+        <path d="M 96 96 Q 100 102 104 96" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="86" cy="104" rx="5" ry="7" fill="#e76f51"/>
+        <ellipse cx="114" cy="104" rx="5" ry="7" fill="#e76f51"/>
+        <circle cx="100" cy="122" r="6" fill="#e76f51"/>
+      </svg>
+      <svg class="letter" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="40" width="80" height="50" rx="6" fill="#ffe6ec" stroke="#e996b2" stroke-width="3"/>
+        <path d="M 20 40 L 100 90 L 20 90 Z" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <path d="M 45 55 h 30 M 45 65 h 20 M 45 75 h 12" stroke="#e996b2" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <svg class="peony" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="42" fill="none" stroke="#f7b6c9" stroke-width="10" stroke-linecap="round"/>
+        <path d="M 70 100 Q 50 70 60 50" fill="none" stroke="#e996b2" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 130 100 Q 150 70 140 50" fill="none" stroke="#e996b2" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 70 140 Q 50 170 60 190" fill="none" stroke="#f7b6c9" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 130 140 Q 150 170 140 190" fill="none" stroke="#f7b6c9" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="14" fill="#d4af37"/>
+        <circle cx="100" cy="100" r="7" fill="#f5df9d"/>
+      </svg>
+      <svg class="heart-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </div>
+
+    <div class="final-message reveal">
+      <h2>Felices 18 mesheshitos, mi Dayanita hermosha. ❤️</h2>
+      <p>Gracias por existir, por llegar a mi vida y por permitirme ser parte de la tuya.</p>
+      <p>No sé cuántas páginas tenga nuestra historia por escribir, pero sí sé que quiero seguir llenándolas de amor contigo.</p>
+      <p>Te amo muchísimo, mi princeshita. Hoy, mañana y en cada uno de nuestros mesheshitos.</p>
+      <p class="signature">Con todo mi amor, tu Francisco. ❤️</p>
+    </div>
+  </div>
+</section>
+
+<footer class="reveal">
+  Hecho con todo mi amor por Francisco para Dayana · 31 de diciembre de 2026 · 1 año y 6 meses ❤️
+</footer>
+
+</main>
+
+<script>
+// ── Revelado al hacer scroll ─────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Música de fondo ──────────────────────────────────────────────
+const music = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-toggle');
+let isPlaying = false;
+
+musicBtn.addEventListener('click', () => {
+  if (isPlaying) {
+    music.pause();
+    stopMelodyLoop();
+    musicBtn.classList.remove('playing');
+    musicBtn.textContent = '♪';
+  } else {
+    try { music.play(); } catch (e) {}
+    startMelodyLoop();
+    musicBtn.classList.add('playing');
+    musicBtn.textContent = '♫';
+  }
+  isPlaying = !isPlaying;
+});
+
+// ── Portada → Contenido ──────────────────────────────────────────
+const cover = document.getElementById('cover');
+const main = document.getElementById('main');
+const revealBtn = document.getElementById('reveal-btn');
+
+revealBtn.addEventListener('click', () => {
+  // Pequeño estallido de corazones simulado visualmente (opcional)
+  cover.classList.add('cover--hidden');
+
+  setTimeout(() => {
+    main.classList.remove('hidden');
+    // Pequeño reflujo para que las transiciones de entrada funcionen
+    void main.offsetWidth;
+    main.classList.add('reveal-entry');
+    // Intentar reproducir música tras la interacción del usuario
+    music.play().catch(() => {});
+  }, 900);
+});
+
+// ── Sobres: abrir solapa al hacer clic ───────────────────────────
+function openModal(btn, id) {
+  btn.classList.add('flap-open');
+  const modal = document.getElementById(id);
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  const btn = document.querySelector(`div[onclick="openModal(this, '${id}')"]`);
+  if (btn) btn.classList.remove('flap-open');
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Cerrar modal al hacer clic fuera del contenido
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      const id = modal.id;
+      closeModal(id);
+    }
+  });
+});
+
+// ── Partículas flotantes (pétalos, corazones, estrellas) ─────────
+(function particles() {
+  const canvas = document.getElementById('canvas-particles');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+  const pieces = [];
+  const colors = ['#f7b6c9', '#ffe6ec', '#fffaf5', '#f5df9d', '#e996b2'];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Piece {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.size = Math.random() * 6 + 4;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.speedY = Math.random() * 0.5 + 0.2;
+      this.speedX = (Math.random() - 0.5) * 0.4;
+      this.angle = Math.random() * Math.PI * 2;
+      this.angleSpeed = (Math.random() - 0.5) * 0.02;
+      this.shape = Math.random() > 0.5 ? 'petal' : 'heart';
+    }
+    update() {
+      this.y -= this.speedY;
+      this.x += this.speedX;
+      this.angle += this.angleSpeed;
+      if (this.y < -20) {
+        this.y = height + 20;
+        this.x = Math.random() * width;
+      }
+      if (this.x < -20) this.x = width + 20;
+      if (this.x > width + 20) this.x = -20;
+    }
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.angle);
+      ctx.fillStyle = this.color;
+      ctx.globalAlpha = 0.7;
+      if (this.shape === 'petal') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.size / 2, this.size, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Corazoncito simple
+        const s = this.size * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-s, -s, -s * 2, s, 0, s * 1.6);
+        ctx.bezierCurveTo(s * 2, s, s, -s, 0, 0);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < 40; i++) pieces.push(new Piece());
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    pieces.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// (Opcional) entrada suave del main
+const style = document.createElement('style');
+style.textContent = `
+#main.reveal-entry { opacity: 1; }
+#main { opacity: 0; transition: opacity 1s ease; }
+`;
+document.head.appendChild(style);
+
+// ── Temporizador en tiempo real: 1 año y 6 meses juntos ──
+// Fecha de inicio: 30 de junio de 2025 (1 año y 6 meses antes del 31 de diciembre de 2026)
+const START_DATE = new Date('2025-06-30T00:00:00');
+
+function updateTogetherTimer() {
+  const now = new Date();
+
+  let totalMonths = (now.getFullYear() - START_DATE.getFullYear()) * 12 + (now.getMonth() - START_DATE.getMonth());
+  let years = Math.floor(totalMonths / 12);
+  let months = totalMonths % 12;
+
+  let days = now.getDate() - START_DATE.getDate();
+  if (days < 0) {
+    months--;
+    if (months < 0) { months = 11; years--; }
+    const prev = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prev.getDate();
+  }
+  if (months < 0) { months = 11; years--; }
+
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+
+  document.getElementById('years').textContent = years;
+  document.getElementById('months').textContent = months;
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = h;
+  document.getElementById('minutes').textContent = m;
+  document.getElementById('seconds').textContent = s;
+
+  const totalEl = document.getElementById('tiempo-total');
+  if (totalEl) totalEl.textContent = `${years} años, ${months} meses y ${days} días`;
+}
+
+setInterval(updateTogetherTimer, 1000);
+updateTogetherTimer();
+
+// ── Melodía de amor (Web Audio API) ──
+let audioCtx;
+let melodyInterval;
+let isMelodyPlaying = false;
+
+function initAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playNote(freq, startTime, duration, type = 'triangle', vol = 0.06) {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, startTime);
+  // Ataque suave y decaimiento delicado
+  gain.gain.setValueAtTime(0, startTime);
+  gain.gain.linearRampToValueAtTime(vol, startTime + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration);
+}
+
+// Progresión romántica suave: Do - Sol - La menor - Fa - Do - Mi - Fa - Sol (estilo balada)
+function playLoveMelody() {
+  const start = audioCtx.currentTime;
+  const seq = [
+    { f: 261.63, d: 0.7 }, // Do
+    { f: 329.63, d: 0.7 }, // Mi
+    { f: 392.00, d: 0.7 }, // Sol
+    { f: 523.25, d: 1.1 }, // Do agudo
+    { f: 466.16, d: 0.7 }, // La bemol / Sol#
+    { f: 392.00, d: 0.7 }, // Sol
+    { f: 349.23, d: 0.7 }, // Fa
+    { f: 329.63, d: 1.1 }, // Mi
+    { f: 293.66, d: 0.7 }, // Re
+    { f: 261.63, d: 1.4 }  // Do final
+  ];
+  let t = start;
+  seq.forEach(n => {
+    playNote(n.f, t, n.d, 'triangle', 0.05);
+    t += n.d + 0.08;
+  });
+  return t - start; // duración total
+}
+
+function startMelodyLoop() {
+  initAudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (isMelodyPlaying) return;
+  isMelodyPlaying = true;
+  playLoveMelody();
+  const cycleLen = 7200; // ms entre repeticiones
+  melodyInterval = setInterval(() => {
+    if (!isMelodyPlaying) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    playLoveMelody();
+  }, cycleLen);
+}
+
+function stopMelodyLoop() {
+  isMelodyPlaying = false;
+  if (melodyInterval) clearInterval(melodyInterval);
+  melodyInterval = null;
+}
+</script>
+</body>
+</html>
